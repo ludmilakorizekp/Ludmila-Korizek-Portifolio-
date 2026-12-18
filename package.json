@@ -1,0 +1,7 @@
+{
+  "name": "ludmilakorizek-portfolio",
+  "private": true,
+  "scripts": {
+    "build": "node build.js"
+  }
+}

@@ -1,0 +1,1175 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<meta name="description" content="Ludmila Korizek — AI Video Editor & Visual Designer. AI agents designed end to end — tone of voice, personality and animation — plus brand film, identity and product design. Brazil-based, remote, Portuguese and English." />
+<link rel="icon" href="data:," />
+<title>Ludmila Korizek — AI Video Editor &amp; Visual Designer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --paper:#f4f4f2; --ink:#111110; --gray:#8a8a86; --hair:rgba(17,17,16,.14);
+    --dark:#0c0d0c; --dark-ink:#f2f2ee; --dark-muted:rgba(242,242,238,.62);
+    --dark-hair:rgba(242,242,238,.16); --accent:#7c3aed;
+    --serif:"Newsreader",Georgia,"Times New Roman",serif;
+    --sans:"Libre Franklin",system-ui,-apple-system,"Segoe UI",sans-serif;
+  }
+  *{box-sizing:border-box;border-radius:0}
+  html{scroll-behavior:smooth;overflow-x:clip}
+  body{
+    margin:0;background:var(--paper);color:var(--ink);overflow-x:clip;
+    font-family:var(--sans);
+    font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased;
+    padding-bottom:max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px));
+  }
+  ::selection{background:var(--accent);color:#fff}
+  a{color:inherit;text-decoration:none}
+  button{font:inherit;cursor:pointer;color:inherit;background:none;border:0;padding:0}
+  :focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+  img,video{max-width:100%}
+  .micro{font-size:.64rem;font-weight:600;letter-spacing:.22em;text-transform:uppercase}
+  .micro .dim{color:var(--gray);font-weight:500}
+  .sq{display:inline-block;width:7px;height:7px;background:var(--accent);margin-right:10px;vertical-align:1px}
+
+  /* thin structural grid lines */
+  .gridlines{position:relative}
+  .gridlines::before{content:"";position:absolute;inset:0;pointer-events:none;
+    background-image:linear-gradient(90deg,var(--hair) 1px,transparent 1px);
+    background-size:25% 100%;background-position:0 0;opacity:.55}
+  .gridlines.dark::before{background-image:linear-gradient(90deg,var(--dark-hair) 1px,transparent 1px);opacity:.5}
+
+  /* ================= white top ================= */
+  .top{background:var(--paper);min-height:92svh;display:flex;flex-direction:column}
+  .top-bar{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:24px;
+    padding:26px 40px;position:relative;z-index:2}
+  .wordmark{font-weight:700;letter-spacing:.06em;font-size:.95rem;text-transform:uppercase;white-space:nowrap}
+  .wordmark sup{font-size:.55em;font-weight:600}
+  .top-meta{text-align:center;color:var(--gray)}
+  .start{justify-self:end;display:inline-flex;align-items:stretch;height:46px;background:var(--ink);color:#fff;overflow:hidden}
+  .start span{display:flex;align-items:center;padding:0 22px;font-size:.64rem;font-weight:600;letter-spacing:.2em;text-transform:uppercase;white-space:nowrap}
+  .start i{width:46px;background:var(--accent);display:grid;place-items:center;font-style:normal;font-size:.9rem}
+  .start:hover i{background:#8b5cf6}
+  .top-main{flex:1;display:flex;flex-direction:column;justify-content:center;padding:40px;position:relative;z-index:2}
+  .top-main .inner{margin-left:50%}
+  h1{margin:0;font-family:var(--serif);font-weight:500;letter-spacing:-.015em;
+    font-size:clamp(3.4rem,7vw,6.7rem);line-height:1.02}
+  h1 .gray{color:#a9a9a4;display:block;font-style:italic;font-weight:400}
+  h1 .line{display:block}
+  h1 .amp{color:var(--accent);font-style:italic;font-weight:400}
+  .pitch{margin:34px 0 0;max-width:500px;font-size:.72rem;font-weight:600;letter-spacing:.14em;
+    line-height:2;text-transform:uppercase}
+  .pitch .dim{color:var(--gray);font-weight:500}
+  .top-foot{display:flex;align-items:flex-end;justify-content:space-between;gap:28px;
+    padding:0 40px 34px;position:relative;z-index:2;flex-wrap:wrap}
+  .filters{display:flex;flex-wrap:wrap;gap:6px 26px}
+  .filter{font-size:.64rem;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:var(--gray);
+    padding:9px 2px;transition:color .2s}
+  .filter:hover{color:var(--ink)}
+  .filter[aria-pressed="true"]{color:var(--ink);box-shadow:inset 0 -2px 0 var(--accent)}
+  .explore{color:var(--gray)}
+  .explore:hover{color:var(--ink)}
+
+  /* ================= case panels ================= */
+  .case{position:relative;overflow:hidden;background:var(--dark);color:var(--dark-ink);
+    min-height:min(94svh,900px);display:flex;flex-direction:column}
+  .case[hidden]{display:none}
+  .case-bg{position:absolute;inset:0}
+  .case-bg img{width:100%;height:100%;object-fit:cover;display:block;
+    filter:blur(3px) brightness(.52) saturate(.92);transform:scale(1.06)}
+  .case-shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(6,7,6,.42),rgba(6,7,6,0) 30%,rgba(6,7,6,0) 55%,rgba(6,7,6,.72))}
+  .case-labels{position:relative;z-index:3;display:grid;grid-template-columns:1fr 1fr 1fr;
+    padding:30px 40px 0}
+  .case-labels .mid{text-align:left}
+  .case-labels .end{text-align:left;margin-left:50%}
+  .case-labels .dim{color:var(--dark-muted)}
+  .case-body{position:relative;z-index:3;flex:1;display:flex;align-items:flex-end;
+    padding:40px;gap:60px}
+  .inset{position:relative;width:min(320px,30vw);flex:none;text-align:left}
+  .inset img,.inset video{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;background:#1a1c1a}
+  .inset video{pointer-events:none}
+  .inset.wide{width:min(440px,34vw)}
+  .inset.wide img,.inset.wide video{aspect-ratio:16/10}
+  .inset .watchbar{position:absolute;left:0;right:0;bottom:0;display:flex;align-items:stretch;
+    background:rgba(10,11,10,.92);color:#fff}
+  .inset .watchbar span{flex:1;display:flex;align-items:center;padding:13px 16px;
+    font-size:.62rem;font-weight:600;letter-spacing:.2em;text-transform:uppercase;white-space:nowrap;overflow:hidden}
+  .inset .watchbar span b{color:var(--dark-muted);font-weight:500;margin-left:8px}
+  .inset .watchbar i{width:44px;background:var(--accent);display:grid;place-items:center;font-style:normal}
+  button.inset:hover .watchbar i{background:#8b5cf6}
+  .case-text{margin-left:auto;width:min(560px,52%);display:grid;grid-template-columns:1.2fr .8fr;gap:24px 48px;
+    padding-bottom:8px}
+  .case-text h2{grid-column:1/-1;margin:0;font-family:var(--serif);font-size:1.65rem;font-weight:500;letter-spacing:-.01em;line-height:1.15}
+  .case-text h2 .dot{color:var(--accent)}
+  .case-text p{margin:0;font-size:.66rem;font-weight:600;letter-spacing:.16em;line-height:2;text-transform:uppercase}
+  .case-text ul{margin:0;padding:0;list-style:none;font-size:.66rem;font-weight:600;
+    letter-spacing:.16em;line-height:2;text-transform:uppercase;color:var(--dark-ink)}
+  .case-text ul li::after{content:"";display:block;width:5px;height:5px;background:#fff;margin-top:10px}
+  .case-text ul li:not(:last-child)::after{display:none}
+
+  /* clean SaaS case (06 signature) */
+  .case-light{background:var(--paper);color:var(--ink)}
+  .case-light .case-labels .dim{color:var(--gray)}
+  .case-light .inset.wide{width:min(640px,46vw);border-radius:16px;overflow:hidden;
+    border:1px solid rgba(17,17,16,.09);background:#fff;
+    box-shadow:0 32px 70px rgba(35,22,70,.13),0 6px 18px rgba(35,22,70,.07)}
+  .case-light .inset.wide video{aspect-ratio:16/9}
+  .case-light .inset .watchbar{background:rgba(255,255,255,.95);color:var(--ink);
+    border-top:1px solid rgba(17,17,16,.08)}
+  .case-light .inset .watchbar span b{color:var(--gray)}
+  .case-light .case-text ul{color:var(--ink)}
+  .case-light .case-text ul li::after{background:var(--accent)}
+
+  /* ================= more work ================= */
+  .more{background:var(--paper);padding:110px 40px}
+  .more-head{display:flex;align-items:flex-end;justify-content:space-between;gap:28px;flex-wrap:wrap;position:relative;z-index:2}
+  .more-head h2{margin:16px 0 0;font-family:var(--serif);font-weight:500;letter-spacing:-.015em;
+    font-size:clamp(2.9rem,5.4vw,5rem);line-height:1.02}
+  .more-head h2 .gray{color:#a9a9a4;font-style:italic;font-weight:400}
+  .more-head .count{color:var(--gray)}
+  .more-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:36px 24px;margin-top:64px;position:relative;z-index:2}
+  .tile{text-align:left;display:block;width:100%}
+  .tile[hidden]{display:none}
+  .tile .thumb{position:relative;display:block;overflow:hidden;background:#1a1c1a}
+  .tile .thumb img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;transition:transform .5s ease}
+  .tile:hover .thumb img{transform:scale(1.04)}
+  .tile .play{position:absolute;right:0;bottom:0;width:42px;height:42px;background:var(--accent);
+    color:#fff;display:grid;place-items:center;font-size:.8rem}
+  .tile:hover .play{background:#8b5cf6}
+  .tile .t-title{display:block;margin-top:16px;font-weight:700;font-size:.98rem;line-height:1.35}
+  .tile .t-meta{display:block;margin-top:5px;color:var(--gray);font-size:.64rem;font-weight:600;
+    letter-spacing:.2em;text-transform:uppercase}
+  .newyear{margin-top:72px;position:relative;z-index:2}
+  .newyear[hidden]{display:none}
+  .newyear-head{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;align-items:baseline}
+  .newyear-head b{font-size:.98rem}
+  .newyear-head span{color:var(--gray)}
+  .newyear-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;margin-top:22px}
+  .ny-tile{position:relative;display:block;overflow:hidden;background:#1a1c1a;text-align:left}
+  .ny-tile img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;transition:transform .5s ease}
+  .ny-tile:hover img{transform:scale(1.04)}
+  .ny-tile .ny-no{position:absolute;left:0;bottom:0;background:rgba(10,11,10,.92);color:#fff;
+    padding:8px 12px;font-size:.62rem;font-weight:600;letter-spacing:.2em}
+  .ny-tile .play{position:absolute;right:0;bottom:0;width:36px;height:36px;background:var(--accent);
+    color:#fff;display:grid;place-items:center;font-size:.72rem}
+
+  /* ================= stats ================= */
+  .stats{background:var(--dark);color:var(--dark-ink);padding:110px 40px}
+  .stats-grid{display:grid;grid-template-columns:1.3fr repeat(4,1fr);gap:48px;position:relative;z-index:2}
+  .stats h2{margin:0;font-family:var(--serif);font-weight:400;font-size:clamp(2.1rem,3.8vw,3.4rem);line-height:1.15;letter-spacing:-.01em}
+  .stats h2 .orb{display:inline-block;width:.62em;height:.62em;border-radius:50%;
+    background:radial-gradient(circle at 32% 32%,#c4b5fd,var(--accent) 58%,#3b1470);vertical-align:-.04em;margin:0 .12em}
+  .stat .no{color:var(--dark-muted)}
+  .stat b{display:block;margin-top:64px;font-family:var(--serif);font-weight:400;font-size:clamp(3.2rem,5.8vw,5.6rem);
+    line-height:1;letter-spacing:-.02em}
+  .stat span{display:block;margin-top:14px;color:var(--dark-muted);font-size:.86rem;line-height:1.55;max-width:200px}
+
+  /* ================= about ================= */
+  .about{background:var(--paper);padding:120px 40px}
+  .about-grid{display:grid;grid-template-columns:1fr 1fr;gap:72px;align-items:start;position:relative;z-index:2}
+  .about-photo{margin:0;width:min(380px,100%)}
+  .about-photo img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;object-position:center 16%}
+  .about-copy h2{margin:18px 0 0;font-family:var(--serif);font-weight:500;letter-spacing:-.015em;
+    font-size:clamp(2.9rem,5.4vw,5rem);line-height:1.02}
+  .about-copy h2 .gray{color:#a9a9a4;font-style:italic;font-weight:400}
+  .about-copy p{margin:30px 0 0;max-width:520px;color:#3d3d3a;font-size:1.06rem;line-height:1.78}
+  .about-copy p b{color:var(--ink)}
+  .timeline{list-style:none;margin:90px 0 0;padding:0;border-top:1px solid var(--hair);position:relative;z-index:2}
+  .timeline li{display:grid;grid-template-columns:220px 1fr;gap:28px;padding:20px 0;
+    border-bottom:1px solid var(--hair);align-items:baseline}
+  .timeline .when{color:var(--gray)}
+  .timeline b{font-weight:600}
+  .timeline .what{color:#5c5c58}
+
+  /* ================= contact ================= */
+  .contact{background:var(--dark);color:var(--dark-ink);padding:130px 40px 0;overflow:hidden}
+  .contact h2{margin:26px 0 0;font-family:var(--serif);font-weight:500;letter-spacing:-.015em;
+    font-size:clamp(3.4rem,8.6vw,8.4rem);line-height:1.02;position:relative;z-index:2}
+  .contact h2 .gray{color:#7d807c;font-style:italic;font-weight:400}
+  .contact h2 .dot{color:var(--accent)}
+  .contact-cta{margin:56px 0 0;display:flex;flex-wrap:wrap;gap:14px;position:relative;z-index:2}
+  .btn-dark{background:var(--dark-ink);color:var(--ink);font-size:.68rem;font-weight:700;
+    letter-spacing:.2em;text-transform:uppercase;padding:18px 30px;min-height:56px;
+    display:inline-flex;align-items:center;gap:12px;transition:background .2s,color .2s}
+  .btn-dark:hover{background:var(--accent);color:#fff}
+  .btn-email{text-transform:none;letter-spacing:.01em;font-size:.95rem;font-weight:600;overflow-wrap:anywhere}
+  .btn-ghost{border:1px solid rgba(242,242,238,.4);color:var(--dark-ink);font-size:.68rem;font-weight:700;
+    letter-spacing:.2em;text-transform:uppercase;padding:17px 28px;min-height:56px;
+    display:inline-flex;align-items:center;gap:12px;transition:border-color .2s,color .2s}
+  .btn-ghost:hover{border-color:var(--accent);color:#a78bfa}
+  footer{margin-top:120px;padding:28px 0 40px;border-top:1px solid var(--dark-hair);
+    display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;color:var(--dark-muted);position:relative;z-index:2}
+
+  /* ================= player ================= */
+  dialog.player{border:0;padding:0;background:transparent;max-width:min(1020px,calc(100vw - 32px));width:100%}
+  dialog.player::backdrop{background:rgba(5,6,5,.95)}
+  .player-box{background:#0a0b0a;border:1px solid var(--dark-hair);overflow:hidden}
+  .player-box video{display:block;width:100%;max-height:78vh;background:#000}
+  .player-box.is-loading video{aspect-ratio:16/9;object-fit:cover}
+  .player-progress{height:3px;background:rgba(242,242,238,.14);display:none}
+  .player-box.is-loading .player-progress{display:block}
+  .player-progress i{display:block;height:100%;width:0;background:var(--accent);transition:width .25s ease}
+  .player-sound{border:1px solid var(--accent);color:#c4b5fd;padding:10px 16px;min-height:44px;
+    font-size:.64rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase}
+  .player-sound:hover{background:var(--accent);color:#fff}
+  .player-sound[hidden]{display:none}
+  .player-bar{display:flex;align-items:center;gap:16px;padding:16px 20px;flex-wrap:wrap;color:var(--dark-ink)}
+  .ptitle{font-weight:700;letter-spacing:.06em;text-transform:uppercase;font-size:.95rem}
+  .pmeta{color:var(--dark-muted);font-size:.88rem}
+  .player-close{margin-left:auto;width:44px;height:44px;border:1px solid var(--dark-hair);display:grid;place-items:center;flex:none}
+  .player-close:hover{border-color:var(--accent);color:#a78bfa}
+
+  /* ================= case detail (05 / 07) ================= */
+  .case-title-btn{text-align:left;min-height:44px;padding:4px 0;cursor:pointer}
+  .case-title-btn:hover{text-decoration:underline;text-decoration-color:var(--accent);
+    text-decoration-thickness:2px;text-underline-offset:6px}
+  dialog.detail{border:0;padding:0;background:transparent;
+    max-width:min(1020px,calc(100vw - 32px));width:100%}
+  dialog.detail::backdrop{background:rgba(5,6,5,.95)}
+  .detail-box{background:#0a0b0a;border:1px solid var(--dark-hair);color:var(--dark-ink);
+    max-height:92svh;overflow-y:auto;overscroll-behavior:contain;
+    padding-bottom:max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px))}
+  .detail-head{position:sticky;top:0;z-index:2;background:rgba(10,11,10,.96);
+    display:flex;align-items:center;gap:16px;padding:16px 20px;
+    border-bottom:1px solid var(--dark-hair)}
+  .detail-head .ptitle{flex:1;min-width:0}
+  .detail-body{padding:28px 20px 36px}
+  .detail-body h3{margin:0;font-family:var(--serif);font-weight:500;letter-spacing:-.01em;
+    font-size:clamp(2rem,4.6vw,3.4rem);line-height:1.08}
+  .detail-body h3 .dot{color:var(--accent)}
+  .detail-lede{margin:18px 0 0;max-width:640px;color:var(--dark-muted);
+    font-size:1.02rem;line-height:1.7}
+  .detail-facts{display:flex;flex-wrap:wrap;gap:10px 34px;margin:28px 0 0;padding:20px 0;
+    border-top:1px solid var(--dark-hair);border-bottom:1px solid var(--dark-hair);
+    list-style:none;font-size:.66rem;font-weight:600;letter-spacing:.16em;
+    line-height:1.9;text-transform:uppercase}
+  .detail-facts b{color:#a78bfa;font-weight:700}
+  .detail-fig{margin:34px 0 0}
+  .detail-fig img{display:block;width:100%;height:auto;background:#1a1c1a}
+  .detail-fig figcaption{margin-top:12px;color:var(--dark-muted);font-size:.9rem;line-height:1.6}
+  .detail-fig figcaption b{color:var(--dark-ink);font-weight:600}
+  .detail-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+  .detail-watch{display:inline-flex;align-items:stretch;min-height:52px;background:var(--dark-ink);
+    color:var(--ink);overflow:hidden;text-align:left}
+  .detail-watch span{display:flex;align-items:center;padding:0 20px;font-size:.64rem;font-weight:700;
+    letter-spacing:.18em;text-transform:uppercase;white-space:nowrap}
+  .detail-watch i{width:52px;background:var(--accent);color:#fff;display:grid;place-items:center;font-style:normal}
+  .detail-watch:hover i{background:#8b5cf6}
+  .detail-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .detail-grid .detail-fig{margin-top:34px}
+
+  /* ================= mobile ================= */
+  @media (max-width:860px){
+    .top{min-height:0}
+    .top-bar{grid-template-columns:1fr auto;gap:14px;padding:18px}
+    .top-meta{display:none}
+    .wordmark{font-size:.8rem;letter-spacing:.04em}
+    .start{height:42px}
+    .start i{width:42px}
+    .start span{padding:0 18px}
+    .top-main{padding:64px 22px 56px}
+    .top-main .inner{margin-left:0}
+    h1{font-size:clamp(3.3rem,15.5vw,4.9rem)}
+    .pitch{margin-top:28px}
+    .top-foot{padding:0 22px 28px}
+    .explore{display:none}
+
+    .case{min-height:0}
+    .case-labels{grid-template-columns:auto 1fr auto;gap:18px;padding:22px 22px 0}
+    .case-labels .end{margin-left:0;text-align:right}
+    .case-body{flex-direction:column;align-items:stretch;gap:30px;padding:56px 22px 40px}
+    .inset{width:100%}
+    .inset img,.inset video{aspect-ratio:16/11}
+    .inset.wide{width:100%}
+    .inset.wide img,.inset.wide video{aspect-ratio:16/10}
+    .case-light .inset.wide{width:100%}
+    .case-light .inset.wide video{aspect-ratio:16/9}
+    .case-text{margin-left:0;width:100%;grid-template-columns:1fr;gap:16px;padding-bottom:0}
+    .case-text ul{display:flex;flex-wrap:wrap;gap:0 22px}
+    .case-text ul li::after{display:none}
+
+    .more{padding:84px 22px}
+    .more-grid{grid-template-columns:1fr 1fr;gap:30px 14px;margin-top:48px}
+    .tile .t-title{font-size:.88rem;margin-top:12px}
+    .newyear{margin-top:56px}
+    .newyear-grid{gap:8px}
+    .ny-tile .ny-no{padding:6px 8px}
+    .ny-tile .play{width:30px;height:30px}
+
+    .stats{padding:80px 22px}
+    .stats-grid{grid-template-columns:1fr 1fr;gap:44px 24px}
+    .stats h2{grid-column:1/-1}
+    .stat b{margin-top:0;font-size:3.2rem}
+
+    .about{padding:84px 22px}
+    .about-grid{grid-template-columns:1fr;gap:44px}
+    .about-photo{width:min(340px,100%)}
+    .timeline{margin-top:64px}
+    .timeline li{grid-template-columns:1fr;gap:5px}
+
+    .contact{padding:90px 22px 0}
+    .contact-cta{flex-direction:column;align-items:stretch}
+    .btn-dark,.btn-ghost{justify-content:center;width:100%}
+    footer{margin-top:84px;flex-direction:column;gap:10px}
+
+    dialog.player,dialog.detail{max-width:calc(100vw - 20px)}
+    .detail-body{padding:22px 16px 30px}
+    .detail-head{padding:12px 16px}
+    .detail-head .pmeta{display:none}
+    .detail-head .ptitle{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    .player-box video{max-height:64svh}
+    .player-bar{padding:14px 16px}
+  }
+  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<!-- ================= WHITE TOP ================= -->
+<header class="top gridlines">
+  <div class="top-bar">
+    <span class="wordmark">Ludmila Korizek<sup>®</sup></span>
+    <span class="top-meta micro">Brazil — Remote <span class="dim">/ PT · EN</span></span>
+    <a class="start" href="#contact" aria-label="Start a project — go to contact">
+      <span>Start</span><i aria-hidden="true">→</i>
+    </a>
+  </div>
+
+  <div class="top-main">
+    <div class="inner">
+      <h1><span class="gray">AI Video</span><span class="line">Editor <span class="amp">&amp;</span></span><span class="gray">Visual</span><span class="line">Designer<span style="color:var(--accent)">.</span></span></h1>
+      <p class="pitch">From art direction to corporate strategy — <span class="dim">passionate about turning ideas into memorable visual experiences.</span></p>
+    </div>
+  </div>
+
+  <div class="top-foot">
+    <div class="filters" role="group" aria-label="Filter cases">
+      <button class="filter" type="button" data-filter="all" aria-pressed="true">All</button>
+      <button class="filter" type="button" data-filter="agents" aria-pressed="false">AI Agents</button>
+      <button class="filter" type="button" data-filter="film" aria-pressed="false">Film</button>
+      <button class="filter" type="button" data-filter="identity" aria-pressed="false">Identity</button>
+      <button class="filter" type="button" data-filter="product" aria-pressed="false">Product</button>
+    </div>
+    <a class="explore micro" href="#case-01">Explore work ↓</a>
+  </div>
+</header>
+
+<main>
+  <!-- ================= 01 EXPO ================= -->
+  <article class="case gridlines dark" id="case-01" data-cat="identity" aria-label="Case 01: ExpoCompliance booth identity">
+    <div class="case-bg" aria-hidden="true"><img src="assets/b0925a3b40954ca9.jpg" alt="" /></div>
+    <div class="case-shade" aria-hidden="true"></div>
+    <div class="case-labels micro">
+      <span><span class="sq"></span>01</span>
+      <span class="mid"><span class="dim">Client&nbsp;&nbsp;</span>Be.aliant</span>
+      <span class="end"><span class="dim">Year&nbsp;&nbsp;</span>2025—26</span>
+    </div>
+    <div class="case-body">
+      <button class="inset wide" type="button" data-video="assets/cc988c106fd04042.mp4" data-poster="assets/b0925a3b40954ca9.jpg" data-title="Whistleblowing Platform Film" data-meta="Booth film for ExpoCompliance · 1:30" aria-label="Play video with sound: Whistleblowing Platform Film, made for ExpoCompliance">
+        <video class="cover-video" data-cover="assets/671c5bf6f97cbcd0.mp4" poster="assets/b0925a3b40954ca9.jpg" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
+        <span class="watchbar"><span>Watch <b>/ Booth film · 1:30</b></span><i aria-hidden="true">→</i></span>
+      </button>
+      <div class="case-text">
+        <h2><button class="case-title-btn" type="button" data-detail="detail-expo" aria-haspopup="dialog"><span class="dot">●</span> ExpoCompliance</button></h2>
+        <p>Booth identity from 3D mockup to built stand — and the film on its TV.</p>
+        <ul><li>Identity</li><li>Booth</li><li>Film</li></ul>
+      </div>
+    </div>
+  </article>
+
+  <!-- ================= 02 BRAND FILM ================= -->
+  <article class="case gridlines dark" data-cat="film" aria-label="Case 02: Cinematic AI Brand Film">
+    <div class="case-bg" aria-hidden="true"><img src="assets/df1570f9f7835dfc.jpg" alt="" loading="lazy" /></div>
+    <div class="case-shade" aria-hidden="true"></div>
+    <div class="case-labels micro">
+      <span><span class="sq"></span>02</span>
+      <span class="mid"><span class="dim">Client&nbsp;&nbsp;</span>Be.aliant</span>
+      <span class="end"><span class="dim">Year&nbsp;&nbsp;</span>2025—26</span>
+    </div>
+    <div class="case-body">
+      <button class="inset" type="button" data-video="assets/fa41a9f2fd308fe9.mp4" data-poster="assets/df1570f9f7835dfc.jpg" data-title="Cinematic AI Brand Film" data-meta="Brand film · AI production · 0:49" aria-label="Play video: Cinematic AI Brand Film">
+        <img src="assets/df1570f9f7835dfc.jpg" alt="" loading="lazy" />
+        <span class="watchbar"><span>Watch <b>/ Brand film · 0:49</b></span><i aria-hidden="true">→</i></span>
+      </button>
+      <div class="case-text">
+        <h2><button class="case-title-btn" type="button" data-detail="detail-brand" aria-haspopup="dialog"><span class="dot">●</span> Brand Film</button></h2>
+        <p>Cinematic storytelling, generated with AI, finished by hand.</p>
+        <ul><li>Direction</li><li>AI Generation</li><li>Edit</li></ul>
+      </div>
+    </div>
+  </article>
+
+  <!-- ================= 03 BRUXAS ================= -->
+  <article class="case gridlines dark" data-cat="film" aria-label="Case 03: Bruxas da Noite fashion film">
+    <div class="case-bg" aria-hidden="true"><img src="assets/cf3767e3b4793b39.jpg" alt="" loading="lazy" /></div>
+    <div class="case-shade" aria-hidden="true"></div>
+    <div class="case-labels micro">
+      <span><span class="sq"></span>03</span>
+      <span class="mid"><span class="dim">Client&nbsp;&nbsp;</span>Santa Marcelina</span>
+      <span class="end"><span class="dim">Year&nbsp;&nbsp;</span>2021</span>
+    </div>
+    <div class="case-body">
+      <button class="inset" type="button" data-video="assets/3a212b2225434c96.mp4" data-poster="assets/0dbcecffa12f83a3.jpg" data-title="Bruxas da Noite — Fashion Film" data-meta="Fashion film · 2nd place, Santa Marcelina · 1:50" aria-label="Play video: Bruxas da Noite, fashion film">
+        <img src="assets/0dbcecffa12f83a3.jpg" alt="" loading="lazy" />
+        <span class="watchbar"><span>Watch <b>/ Bruxas · 1:50</b></span><i aria-hidden="true">→</i></span>
+      </button>
+      <div class="case-text">
+        <h2><button class="case-title-btn" type="button" data-detail="detail-bruxas" aria-haspopup="dialog"><span class="dot">●</span> Bruxas da Noite</button></h2>
+        <p>My fashion film. 2nd place at Santa Marcelina.</p>
+        <ul><li>Direction</li><li>Creation</li><li>Editing</li></ul>
+      </div>
+    </div>
+  </article>
+
+  <!-- ================= 04 SUMMER ================= -->
+  <article class="case gridlines dark" data-cat="identity" aria-label="Case 04: Be.aliant Summer event identity">
+    <div class="case-bg" aria-hidden="true"><img src="assets/49e2e82432a46dc6.jpg" alt="" loading="lazy" /></div>
+    <div class="case-shade" aria-hidden="true"></div>
+    <div class="case-labels micro">
+      <span><span class="sq"></span>04</span>
+      <span class="mid"><span class="dim">Client&nbsp;&nbsp;</span>Be.aliant</span>
+      <span class="end"><span class="dim">Year&nbsp;&nbsp;</span>2025—26</span>
+    </div>
+    <div class="case-body">
+      <button class="inset" type="button" data-video="assets/8664380440d3e363.mp4" data-poster="assets/5f65ee418f12875d.jpg" data-title="Be.aliant Summer — Animated Key Visual" data-meta="Event identity · Motion · 0:53" aria-label="Play video: Be.aliant Summer animated key visual">
+        <img src="assets/f2b6897ea7e49a7e.jpg" alt="The real Be.aliant Summer backdrop installed at the event" loading="lazy" />
+        <span class="watchbar"><span>Watch <b>/ Summer · 0:53</b></span><i aria-hidden="true">→</i></span>
+      </button>
+      <div class="case-text">
+        <h2><button class="case-title-btn" type="button" data-detail="detail-summer" aria-haspopup="dialog"><span class="dot">●</span> Be.aliant Summer</button></h2>
+        <p>Complete event identity — backdrop, characters, merch, LED screen.</p>
+        <ul><li>Identity</li><li>Characters</li><li>Motion</li></ul>
+      </div>
+    </div>
+  </article>
+
+  <!-- ================= 05 UNIVERSIDADE ================= -->
+  <article class="case gridlines dark" data-cat="product" aria-label="Case 05: Universidade Be.aliant platform">
+    <div class="case-bg" aria-hidden="true"><img src="assets/b3f287fd5891c99c.jpg" alt="" loading="lazy" /></div>
+    <div class="case-shade" aria-hidden="true"></div>
+    <div class="case-labels micro">
+      <span><span class="sq"></span>05</span>
+      <span class="mid"><span class="dim">Client&nbsp;&nbsp;</span>Be.aliant</span>
+      <span class="end"><span class="dim">Year&nbsp;&nbsp;</span>2027</span>
+    </div>
+    <div class="case-body">
+      <button class="inset" type="button" data-detail="detail-uni" aria-haspopup="dialog" aria-label="View the Universidade Be.aliant screens">
+        <img src="assets/86045655900f4170.jpg" alt="" loading="lazy" />
+        <span class="watchbar"><span>View screens <b>/ Coming 2027</b></span><i aria-hidden="true">→</i></span>
+      </button>
+      <div class="case-text">
+        <h2><button class="case-title-btn" type="button" data-detail="detail-uni" aria-haspopup="dialog"><span class="dot">●</span> Universidade Be.aliant</button></h2>
+        <p>74 screens, 3 portals, an AI generator that turns a policy PDF into a training.</p>
+        <ul><li>Product</li><li>UX / UI</li><li>AI</li></ul>
+      </div>
+    </div>
+  </article>
+
+  <!-- ================= 06 SIGNATURE ================= -->
+  <article class="case case-light gridlines" data-cat="product" aria-label="Case 06: Email Signature Generator">
+    <div class="case-labels micro">
+      <span><span class="sq"></span>06</span>
+      <span class="mid"><span class="dim">Client&nbsp;&nbsp;</span>Be.aliant</span>
+      <span class="end"><span class="dim">Year&nbsp;&nbsp;</span>2025—26</span>
+    </div>
+    <div class="case-body">
+      <button class="inset wide" type="button" data-video="assets/582f66b85cfd995e.mp4" data-poster="assets/167be3caabc0e40c.jpg" data-title="Email Signature Generator" data-meta="Live product demo · Built as an intern · 0:14" aria-label="Play video: Email Signature Generator, live product demo">
+        <video class="cover-video" data-cover="assets/582f66b85cfd995e.mp4" poster="assets/167be3caabc0e40c.jpg" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
+        <span class="watchbar"><span>Watch <b>/ Signature · 0:14</b></span><i aria-hidden="true">→</i></span>
+      </button>
+      <div class="case-text">
+        <h2><button class="case-title-btn" type="button" data-detail="detail-signature" aria-haspopup="dialog"><span class="dot">●</span> Email Signature Generator</button></h2>
+        <p>Built as an intern: ~300 people, signatures in minutes — HTML for Outlook &amp; HubSpot.</p>
+        <ul><li>Product</li><li>Front-end</li><li>Automation</li></ul>
+      </div>
+    </div>
+  </article>
+
+  <!-- ================= 07 LANDING PAGE ================= -->
+  <article class="case gridlines dark" data-cat="product" aria-label="Case 07: Whistleblowing Channel landing page">
+    <div class="case-bg" aria-hidden="true"><img src="assets/545be1c0af9152ab.jpg" alt="" loading="lazy" /></div>
+    <div class="case-shade" aria-hidden="true"></div>
+    <div class="case-labels micro">
+      <span><span class="sq"></span>07</span>
+      <span class="mid"><span class="dim">Client&nbsp;&nbsp;</span>Be.aliant</span>
+      <span class="end"><span class="dim">Year&nbsp;&nbsp;</span>2025—26</span>
+    </div>
+    <div class="case-body">
+      <button class="inset wide" type="button" data-detail="detail-lp" aria-haspopup="dialog" aria-label="View the Whistleblowing Channel landing page design">
+        <img src="assets/545be1c0af9152ab.jpg" alt="" loading="lazy" />
+        <span class="watchbar"><span>View design <b>/ Landing page</b></span><i aria-hidden="true">→</i></span>
+      </button>
+      <div class="case-text">
+        <h2><button class="case-title-btn" type="button" data-detail="detail-lp" aria-haspopup="dialog"><span class="dot">●</span> Whistleblowing Channel LP</button></h2>
+        <p>Landing page for the whistleblowing channel — design end to end.</p>
+        <ul><li>Landing Page</li><li>UX / UI</li><li>Design</li></ul>
+      </div>
+    </div>
+  </article>
+
+  <!-- ================= 08 ATHENA ================= -->
+  <article class="case gridlines dark" data-cat="agents" aria-label="Case 08: Meet Athena">
+    <div class="case-bg" aria-hidden="true"><img src="assets/eb76f423f6058e80.jpg" alt="" loading="lazy" /></div>
+    <div class="case-shade" aria-hidden="true"></div>
+    <div class="case-labels micro">
+      <span><span class="sq"></span>08</span>
+      <span class="mid"><span class="dim">Client&nbsp;&nbsp;</span>Be.aliant</span>
+      <span class="end"><span class="dim">Year&nbsp;&nbsp;</span>2025—26</span>
+    </div>
+    <div class="case-body">
+      <button class="inset" type="button" data-video="assets/92cb86597060c219.mp4" data-poster="assets/eb76f423f6058e80.jpg" data-title="Meet Athena" data-meta="AI agent design · Tone · Animation · 1:06" aria-label="Play video: Meet Athena">
+        <img src="assets/eb76f423f6058e80.jpg" alt="" loading="lazy" />
+        <span class="watchbar"><span>Watch <b>/ Athena · 1:06</b></span><i aria-hidden="true">→</i></span>
+      </button>
+      <div class="case-text">
+        <h2><button class="case-title-btn" type="button" data-detail="detail-athena" aria-haspopup="dialog"><span class="dot">●</span> Meet Athena</button></h2>
+        <p>An AI agent I designed end to end — like every agent at Be.aliant.</p>
+        <ul><li>AI Agents</li><li>Character</li><li>Animation</li></ul>
+      </div>
+    </div>
+  </article>
+
+  <!-- ================= MORE WORK ================= -->
+  <section class="more gridlines" id="more" aria-label="More work">
+    <div class="more-head">
+      <div>
+        <p class="micro"><span class="sq"></span>Archive</p>
+        <h2><span class="gray">More</span> work.</h2>
+      </div>
+      <span class="count micro">13 films — tap to play</span>
+    </div>
+
+    <div class="more-grid">
+      <button class="tile" type="button" data-cat="agents" data-video="assets/dea2234c4b0a7bcf.mp4" data-poster="assets/32be23d05c63123f.jpg" data-title="Whistleblowing Channel with Athena" data-meta="AI agent film · 0:38" aria-label="Play video: Whistleblowing Channel with Athena">
+        <span class="thumb"><img src="assets/32be23d05c63123f.jpg" alt="" loading="lazy" /><span class="play" aria-hidden="true">▶</span></span>
+        <span class="t-title">Whistleblowing Channel with Athena</span>
+        <span class="t-meta">AI Agents · 0:38</span>
+      </button>
+      <button class="tile" type="button" data-cat="film" data-video="assets/446343e7a2cdc2cc.mp4" data-poster="assets/2e53c5c710ca01fe.jpg" data-title="Privacy Data Mapping" data-meta="Product explainer · 0:38" aria-label="Play video: Privacy Data Mapping">
+        <span class="thumb"><img src="assets/2e53c5c710ca01fe.jpg" alt="" loading="lazy" /><span class="play" aria-hidden="true">▶</span></span>
+        <span class="t-title">Privacy Data Mapping</span>
+        <span class="t-meta">Explainer · 0:38</span>
+      </button>
+      <button class="tile" type="button" data-cat="film" data-video="assets/494aa17579a9a7bf.mp4" data-poster="assets/b1309961e1ef1921.jpg" data-title="Case Permissions" data-meta="Product explainer · 0:59" aria-label="Play video: Case Permissions">
+        <span class="thumb"><img src="assets/b1309961e1ef1921.jpg" alt="" loading="lazy" /><span class="play" aria-hidden="true">▶</span></span>
+        <span class="t-title">Case Permissions</span>
+        <span class="t-meta">Explainer · 0:59</span>
+      </button>
+      <button class="tile" type="button" data-cat="film" data-video="assets/c5a3c52ee73560a5.mp4" data-poster="assets/352f472de8b1ad1e.jpg" data-title="Privacy Is More Than a System" data-meta="Brand film · 0:37" aria-label="Play video: Privacy Is More Than a System">
+        <span class="thumb"><img src="assets/352f472de8b1ad1e.jpg" alt="" loading="lazy" /><span class="play" aria-hidden="true">▶</span></span>
+        <span class="t-title">Privacy Is More Than a System</span>
+        <span class="t-meta">Film · 0:37</span>
+      </button>
+      <button class="tile" type="button" data-cat="agents" data-video="assets/26543eb94a137626.mp4" data-poster="assets/7ed01e3ffca739d5.jpg" data-title="AI Agents &amp; Workflow" data-meta="AI agents film · 0:40" aria-label="Play video: AI Agents and Workflow">
+        <span class="thumb"><img src="assets/7ed01e3ffca739d5.jpg" alt="" loading="lazy" /><span class="play" aria-hidden="true">▶</span></span>
+        <span class="t-title">AI Agents &amp; Workflow</span>
+        <span class="t-meta">AI Agents · 0:40</span>
+      </button>
+      <button class="tile" type="button" data-cat="film" data-video="assets/15883288f6467654.mp4" data-poster="assets/ddfcf644c92a4a61.jpg" data-title="Cookie Consent" data-meta="Product explainer · 0:59" aria-label="Play video: Cookie Consent">
+        <span class="thumb"><img src="assets/ddfcf644c92a4a61.jpg" alt="" loading="lazy" /><span class="play" aria-hidden="true">▶</span></span>
+        <span class="t-title">Cookie Consent</span>
+        <span class="t-meta">Explainer · 0:59</span>
+      </button>
+      <button class="tile" type="button" data-cat="film" data-video="assets/8be743ebd58b4869.mp4" data-poster="assets/038cfef0f5e08b0b.jpg" data-title="Ethics in Practice" data-meta="Brand film · 0:56" aria-label="Play video: Ethics in Practice">
+        <span class="thumb"><img src="assets/038cfef0f5e08b0b.jpg" alt="" loading="lazy" /><span class="play" aria-hidden="true">▶</span></span>
+        <span class="t-title">Ethics in Practice</span>
+        <span class="t-meta">Film · 0:56</span>
+      </button>
+      <button class="tile" type="button" data-cat="identity" data-video="assets/bd3ad696d4a67b52.mp4" data-poster="assets/7a35866d68daf74a.jpg" data-title="Be.aliant Summer — LED Screen" data-meta="Event identity · LED screen · 0:18" aria-label="Play video: Be.aliant Summer LED screen">
+        <span class="thumb"><img src="assets/7a35866d68daf74a.jpg" alt="" loading="lazy" /><span class="play" aria-hidden="true">▶</span></span>
+        <span class="t-title">Summer — LED Screen</span>
+        <span class="t-meta">Identity · 0:18</span>
+      </button>
+    </div>
+
+    <div class="newyear" data-cat="agents">
+      <div class="newyear-head">
+        <b>Athena — New Year Carousel</b>
+        <span class="micro">5 films · 0:10 each</span>
+      </div>
+      <div class="newyear-grid">
+        <button class="ny-tile" type="button" data-video="assets/9b06b32bb3adc376.mp4" data-poster="assets/18cb53f50bb13446.jpg" data-title="Athena — New Year 01" data-meta="Carousel film · 0:10" aria-label="Play video: Athena New Year, part 1 of 5">
+          <img src="assets/18cb53f50bb13446.jpg" alt="" loading="lazy" /><span class="ny-no">01</span><span class="play" aria-hidden="true">▶</span>
+        </button>
+        <button class="ny-tile" type="button" data-video="assets/7d011cc8ab520eb5.mp4" data-poster="assets/ae913765a0bb0d9d.jpg" data-title="Athena — New Year 02" data-meta="Carousel film · 0:10" aria-label="Play video: Athena New Year, part 2 of 5">
+          <img src="assets/ae913765a0bb0d9d.jpg" alt="" loading="lazy" /><span class="ny-no">02</span><span class="play" aria-hidden="true">▶</span>
+        </button>
+        <button class="ny-tile" type="button" data-video="assets/ab6998e24de1cf12.mp4" data-poster="assets/4538b29ccf06b072.jpg" data-title="Athena — New Year 03" data-meta="Carousel film · 0:10" aria-label="Play video: Athena New Year, part 3 of 5">
+          <img src="assets/4538b29ccf06b072.jpg" alt="" loading="lazy" /><span class="ny-no">03</span><span class="play" aria-hidden="true">▶</span>
+        </button>
+        <button class="ny-tile" type="button" data-video="assets/63e2402c38a8d00b.mp4" data-poster="assets/bb326da4e8ce0850.jpg" data-title="Athena — New Year 04" data-meta="Carousel film · 0:10" aria-label="Play video: Athena New Year, part 4 of 5">
+          <img src="assets/bb326da4e8ce0850.jpg" alt="" loading="lazy" /><span class="ny-no">04</span><span class="play" aria-hidden="true">▶</span>
+        </button>
+        <button class="ny-tile" type="button" data-video="assets/64d459d55555ce49.mp4" data-poster="assets/52a9e45be3069ecc.jpg" data-title="Athena — New Year 05" data-meta="Carousel film · 0:10" aria-label="Play video: Athena New Year, part 5 of 5">
+          <img src="assets/52a9e45be3069ecc.jpg" alt="" loading="lazy" /><span class="ny-no">05</span><span class="play" aria-hidden="true">▶</span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= STATS ================= -->
+  <section class="stats gridlines dark" aria-label="Results">
+    <div class="stats-grid">
+      <h2>Results shape<br />how the work <span class="orb" aria-hidden="true"></span>is judged.</h2>
+      <div class="stat"><span class="no micro">01</span><b>124%</b><span>of the 2026 inbound target</span></div>
+      <div class="stat"><span class="no micro">02</span><b>10–17%</b><span>like rates on short-form reels</span></div>
+      <div class="stat"><span class="no micro">03</span><b>74</b><span>screens in the platform I built</span></div>
+      <div class="stat"><span class="no micro">04</span><b>2nd</b><span>place — fashion film, Santa Marcelina</span></div>
+    </div>
+  </section>
+
+  <!-- ================= ABOUT ================= -->
+  <section class="about gridlines" id="about" aria-label="About Ludmila">
+    <div class="about-grid">
+      <figure class="about-photo">
+        <img src="assets/f8bc7ea5ad7ea378.jpg" alt="Ludmila Korizek at the Be.aliant Summer event, in front of the backdrop she designed" loading="lazy" />
+      </figure>
+      <div class="about-copy">
+        <p class="micro"><span class="sq"></span>About</p>
+        <h2><span class="gray">Art direction</span><br />to strategy.</h2>
+        <p>I&rsquo;m Ludmila, an AI video editor &amp; visual designer. I design AI agents end to end — <b>tone of voice, personality and animation</b> — and turn complex B2B topics into films people actually watch. Before that, I founded my own fashion label and did everything myself, so I know DTC from the brand side.</p>
+      </div>
+    </div>
+    <ul class="timeline" aria-label="Career journey">
+      <li>
+        <span class="when micro">Apr 2026 — present</span>
+        <span><b>Be.aliant — Marketing Analyst</b> <span class="what">· AI agents, video, identities. Intern Aug 2025 — Apr 2026.</span></span>
+      </li>
+      <li>
+        <span class="when micro">2023 — 2025</span>
+        <span><b>Ekozek — Founder &amp; Creative Director</b> <span class="what">· My sustainable slow-fashion brand.</span></span>
+      </li>
+      <li>
+        <span class="when micro">2022 — 2023</span>
+        <span><b>Korizek Tattoo</b> <span class="what">· My own studio.</span></span>
+      </li>
+      <li>
+        <span class="when micro">Education</span>
+        <span><b>Advertising (FMU, in progress) · MBA Fashion Marketing · Fashion Design, Santa Marcelina</b></span>
+      </li>
+    </ul>
+  </section>
+
+  <!-- ================= CONTACT ================= -->
+  <section class="contact gridlines dark" id="contact" aria-label="Contact">
+    <p class="micro" style="position:relative;z-index:2"><span class="sq"></span>Contact <span style="color:var(--dark-muted)">— Brazil, fully remote · PT / EN</span></p>
+    <h2><span class="gray">Let&rsquo;s make</span><br />something worth<br />watching<span class="dot">.</span></h2>
+    <div class="contact-cta">
+      <a class="btn-dark btn-email" href="mailto:ludmilakorizekp@gmail.com">ludmilakorizekp@gmail.com →</a>
+      <a class="btn-ghost" href="https://www.linkedin.com/in/ludmila-korizek-b20b1014b" target="_blank" rel="noopener">LinkedIn — Ludmila Korizek</a>
+    </div>
+    <footer class="micro">
+      <span>© <span id="year"></span> Ludmila Korizek</span>
+      <span>AI Video Editor &amp; Visual Designer</span>
+    </footer>
+  </section>
+</main>
+
+<dialog class="player" id="player" aria-label="Video player">
+  <div class="player-box" id="playerBox">
+    <video id="playerVideo" controls playsinline preload="none"></video>
+    <div class="player-progress" aria-hidden="true"><i id="playerProgressBar"></i></div>
+    <div class="player-bar">
+      <span class="ptitle" id="playerTitle"></span>
+      <span class="pmeta" id="playerMeta" role="status"></span>
+      <button class="player-sound" type="button" id="playerSound" hidden>Sound on</button>
+      <button class="player-close" type="button" id="playerClose" aria-label="Close player">✕</button>
+    </div>
+  </div>
+</dialog>
+
+<dialog class="detail" id="detail-expo" aria-label="ExpoCompliance — case detail">
+  <div class="detail-box">
+    <div class="detail-head">
+      <span class="ptitle">01 — ExpoCompliance</span>
+      <span class="pmeta">Identity · Booth · Film</span>
+      <button class="player-close" type="button" data-close aria-label="Close ExpoCompliance detail">✕</button>
+    </div>
+    <div class="detail-body">
+      <h3><span class="dot">●</span> ExpoCompliance</h3>
+      <p class="detail-lede">The complete booth identity for ExpoCompliance — from the 3D mockup to the built stand — and the Whistleblowing Platform Film made for the fair, playing on the booth TV.</p>
+      <ul class="detail-facts">
+        <li>Booth identity <b>end to end</b></li>
+        <li><b>3D mockup</b> to built stand</li>
+        <li>Film for the <b>booth TV</b></li>
+      </ul>
+      <div class="detail-actions">
+        <button class="detail-watch" type="button" data-video="assets/cc988c106fd04042.mp4" data-poster="assets/b0925a3b40954ca9.jpg" data-title="Whistleblowing Platform Film" data-meta="Booth film for ExpoCompliance · 1:30" aria-label="Play video with sound: Whistleblowing Platform Film"><span>Watch the film · 1:30</span><i aria-hidden="true">→</i></button>
+      </div>
+      <figure class="detail-fig">
+        <img src="assets/74491a7c75c9a961.jpg" alt="3D mockup of the ExpoCompliance booth designed by Ludmila" loading="lazy" />
+        <figcaption><b>The 3D mockup.</b> Booth layout, backdrop, counters and character artwork before the fair.</figcaption>
+      </figure>
+      <figure class="detail-fig">
+        <img src="assets/b6ce62bbb75f5cee.jpg" alt="The built ExpoCompliance booth at the fair, with the film playing on its TV" loading="lazy" />
+        <figcaption><b>The built stand.</b> The identity installed at the fair, film on the TV.</figcaption>
+      </figure>
+      <div class="detail-grid">
+        <figure class="detail-fig">
+          <img src="assets/f51f8d81edf9e525.jpg" alt="Ludmila at the ExpoCompliance booth in front of the backdrop she designed" loading="lazy" />
+          <figcaption><b>At the booth.</b> In front of the backdrop artwork.</figcaption>
+        </figure>
+        <figure class="detail-fig">
+          <img src="assets/ba945eac08d66053.jpg" alt="Printed materials and character stickers for the ExpoCompliance booth" loading="lazy" />
+          <figcaption><b>Materials.</b> Printed pieces and character stickers for visitors.</figcaption>
+        </figure>
+      </div>
+    </div>
+  </div>
+</dialog>
+
+<dialog class="detail" id="detail-brand" aria-label="Brand Film — case detail">
+  <div class="detail-box">
+    <div class="detail-head">
+      <span class="ptitle">02 — Brand Film</span>
+      <span class="pmeta">Direction · AI Generation · Edit</span>
+      <button class="player-close" type="button" data-close aria-label="Close Brand Film detail">✕</button>
+    </div>
+    <div class="detail-body">
+      <h3><span class="dot">●</span> Brand Film</h3>
+      <p class="detail-lede">A cinematic brand film: storytelling directed by me, generated with AI and finished by hand in the edit — pacing, sound and grade treated like a live-action piece.</p>
+      <ul class="detail-facts">
+        <li><b>Direction</b></li>
+        <li><b>AI generation</b></li>
+        <li>Finished <b>by hand</b></li>
+      </ul>
+      <div class="detail-actions">
+        <button class="detail-watch" type="button" data-video="assets/fa41a9f2fd308fe9.mp4" data-poster="assets/df1570f9f7835dfc.jpg" data-title="Cinematic AI Brand Film" data-meta="Brand film · AI production · 0:49" aria-label="Play video with sound: Cinematic AI Brand Film"><span>Watch the film · 0:49</span><i aria-hidden="true">→</i></button>
+      </div>
+      <figure class="detail-fig">
+        <img src="assets/df1570f9f7835dfc.jpg" alt="Still from the cinematic AI brand film" loading="lazy" />
+        <figcaption><b>Still from the film.</b> Generated imagery, directed and edited as cinema.</figcaption>
+      </figure>
+    </div>
+  </div>
+</dialog>
+
+<dialog class="detail" id="detail-bruxas" aria-label="Bruxas da Noite — case detail">
+  <div class="detail-box">
+    <div class="detail-head">
+      <span class="ptitle">03 — Bruxas da Noite</span>
+      <span class="pmeta">Fashion film · Santa Marcelina · 2021</span>
+      <button class="player-close" type="button" data-close aria-label="Close Bruxas da Noite detail">✕</button>
+    </div>
+    <div class="detail-body">
+      <h3><span class="dot">●</span> Bruxas da Noite</h3>
+      <p class="detail-lede">My fashion film, created for my Fashion Design graduation project (TCC) at Santa Marcelina — direction, creation and editing by me. It took 2nd place.</p>
+      <ul class="detail-facts">
+        <li><b>2nd place</b> — TCC</li>
+        <li>Santa Marcelina · <b>2021</b></li>
+        <li>Direction · Creation · <b>Editing</b></li>
+      </ul>
+      <div class="detail-actions">
+        <button class="detail-watch" type="button" data-video="assets/3a212b2225434c96.mp4" data-poster="assets/0dbcecffa12f83a3.jpg" data-title="Bruxas da Noite — Fashion Film" data-meta="Fashion film · 2nd place, Santa Marcelina · 1:50" aria-label="Play video with sound: Bruxas da Noite"><span>Watch the film · 1:50</span><i aria-hidden="true">→</i></button>
+      </div>
+      <figure class="detail-fig">
+        <img src="assets/cf3767e3b4793b39.jpg" alt="Still from Bruxas da Noite: a woman in red looking over her shoulder" loading="lazy" />
+        <figcaption><b>Still from the film.</b> The collection and the mood I built around it.</figcaption>
+      </figure>
+    </div>
+  </div>
+</dialog>
+
+<dialog class="detail" id="detail-summer" aria-label="Be.aliant Summer — case detail">
+  <div class="detail-box">
+    <div class="detail-head">
+      <span class="ptitle">04 — Be.aliant Summer</span>
+      <span class="pmeta">Identity · Characters · Motion</span>
+      <button class="player-close" type="button" data-close aria-label="Close Be.aliant Summer detail">✕</button>
+    </div>
+    <div class="detail-body">
+      <h3><span class="dot">●</span> Be.aliant Summer</h3>
+      <p class="detail-lede">The complete identity for the Be.aliant Summer event: backdrop, characters, merch and the LED screen — designed as one system and photographed live at the event.</p>
+      <ul class="detail-facts">
+        <li>Event identity <b>complete</b></li>
+        <li><b>Characters</b> &amp; merch</li>
+        <li><b>LED screen</b> motion</li>
+      </ul>
+      <div class="detail-actions">
+        <button class="detail-watch" type="button" data-video="assets/8664380440d3e363.mp4" data-poster="assets/5f65ee418f12875d.jpg" data-title="Be.aliant Summer — Animated Key Visual" data-meta="Event identity · Motion · 0:53" aria-label="Play video with sound: Be.aliant Summer animated key visual"><span>Watch key visual · 0:53</span><i aria-hidden="true">→</i></button>
+        <button class="detail-watch" type="button" data-video="assets/bd3ad696d4a67b52.mp4" data-poster="assets/7a35866d68daf74a.jpg" data-title="Be.aliant Summer — LED Screen" data-meta="Event identity · LED screen · 0:18" aria-label="Play video with sound: Be.aliant Summer LED screen"><span>Watch LED · 0:18</span><i aria-hidden="true">→</i></button>
+      </div>
+      <figure class="detail-fig">
+        <img src="assets/f2b6897ea7e49a7e.jpg" alt="The real Be.aliant Summer backdrop installed at the event" loading="lazy" />
+        <figcaption><b>The backdrop, live.</b> The real installation at the event.</figcaption>
+      </figure>
+      <div class="detail-grid">
+        <figure class="detail-fig">
+          <img src="assets/0c24dce635e9cb08.jpg" alt="Close-up of the Be.aliant Summer backdrop with character artwork" loading="lazy" />
+          <figcaption><b>Backdrop detail.</b> Characters and phrases across the panels.</figcaption>
+        </figure>
+        <figure class="detail-fig">
+          <img src="assets/82014a7c0f31e98d.jpg" alt="Be.aliant Summer character sticker sheet" loading="lazy" />
+          <figcaption><b>Characters.</b> The sticker sheet with the Summer cast.</figcaption>
+        </figure>
+        <figure class="detail-fig">
+          <img src="assets/ef639d3b23caf998.jpg" alt="Be.aliant Summer mug and lanyard at the event venue" loading="lazy" />
+          <figcaption><b>Merch.</b> Mug and lanyard at the venue.</figcaption>
+        </figure>
+        <figure class="detail-fig">
+          <img src="assets/3f13ebc12d8ea1e3.jpg" alt="Guests at Be.aliant Summer wearing the event shirt and tote bag" loading="lazy" />
+          <figcaption><b>Merch in use.</b> Event shirt and tote on guests.</figcaption>
+        </figure>
+      </div>
+    </div>
+  </div>
+</dialog>
+
+<dialog class="detail" id="detail-signature" aria-label="Email Signature Generator — case detail">
+  <div class="detail-box">
+    <div class="detail-head">
+      <span class="ptitle">06 — Email Signature Generator</span>
+      <span class="pmeta">Product · Front-end · Automation</span>
+      <button class="player-close" type="button" data-close aria-label="Close Email Signature Generator detail">✕</button>
+    </div>
+    <div class="detail-body">
+      <h3><span class="dot">●</span> Email Signature Generator</h3>
+      <p class="detail-lede">Built by me as an intern, when the company had around 40 people — it now serves ~300. Anyone generates a standard email signature in minutes, with HTML ready for Outlook and HubSpot. The demo below uses the original interface.</p>
+      <ul class="detail-facts">
+        <li>Built as an <b>intern</b></li>
+        <li><b>~40 → ~300</b> people</li>
+        <li>HTML for <b>Outlook &amp; HubSpot</b></li>
+      </ul>
+      <div class="detail-actions">
+        <button class="detail-watch" type="button" data-video="assets/582f66b85cfd995e.mp4" data-poster="assets/167be3caabc0e40c.jpg" data-title="Email Signature Generator" data-meta="Live product demo · Built as an intern · 0:14" aria-label="Play video with sound: Email Signature Generator demo"><span>Watch the demo · 0:14</span><i aria-hidden="true">→</i></button>
+      </div>
+      <figure class="detail-fig">
+        <img src="assets/167be3caabc0e40c.jpg" alt="The original Email Signature Generator interface" loading="lazy" />
+        <figcaption><b>The original interface.</b> The real product, as shipped — not a mockup.</figcaption>
+      </figure>
+    </div>
+  </div>
+</dialog>
+
+<dialog class="detail" id="detail-athena" aria-label="Meet Athena — case detail">
+  <div class="detail-box">
+    <div class="detail-head">
+      <span class="ptitle">08 — Meet Athena</span>
+      <span class="pmeta">AI Agents · Character · Animation</span>
+      <button class="player-close" type="button" data-close aria-label="Close Meet Athena detail">✕</button>
+    </div>
+    <div class="detail-body">
+      <h3><span class="dot">●</span> Meet Athena</h3>
+      <p class="detail-lede">Athena is one of the AI agents I designed and developed end to end — like every agent at Be.aliant, her tone of voice, personality and animation are mine.</p>
+      <ul class="detail-facts">
+        <li><b>All</b> the agents, designed by me</li>
+        <li><b>Tone of voice</b> &amp; personality</li>
+        <li><b>Animation</b></li>
+      </ul>
+      <div class="detail-actions">
+        <button class="detail-watch" type="button" data-video="assets/92cb86597060c219.mp4" data-poster="assets/eb76f423f6058e80.jpg" data-title="Meet Athena" data-meta="AI agent design · Tone · Animation · 1:06" aria-label="Play video with sound: Meet Athena"><span>Watch Meet Athena · 1:06</span><i aria-hidden="true">→</i></button>
+        <button class="detail-watch" type="button" data-video="assets/dea2234c4b0a7bcf.mp4" data-poster="assets/32be23d05c63123f.jpg" data-title="Whistleblowing Channel with Athena" data-meta="AI agent film · 0:38" aria-label="Play video with sound: Whistleblowing Channel with Athena"><span>Watch Athena at work · 0:38</span><i aria-hidden="true">→</i></button>
+      </div>
+      <figure class="detail-fig">
+        <img src="assets/eb76f423f6058e80.jpg" alt="Athena, the AI agent designed by Ludmila" loading="lazy" />
+        <figcaption><b>Athena.</b> Character, voice and motion designed as one.</figcaption>
+      </figure>
+    </div>
+  </div>
+</dialog>
+
+<dialog class="detail" id="detail-uni" aria-label="Universidade Be.aliant — case detail">
+  <div class="detail-box">
+    <div class="detail-head">
+      <span class="ptitle">05 — Universidade Be.aliant</span>
+      <span class="pmeta">Product · UX / UI · AI</span>
+      <button class="player-close" type="button" data-close aria-label="Close Universidade Be.aliant detail">✕</button>
+    </div>
+    <div class="detail-body">
+      <h3><span class="dot">●</span> Universidade Be.aliant</h3>
+      <p class="detail-lede">A full corporate university: I did the market research and developed the whole platform (vibecoding) end to end — 74 screens across employee, manager and HR portals — including an AI generator that turns a policy PDF into a complete training. Launching in 2027.</p>
+      <ul class="detail-facts">
+        <li><b>74</b> screens</li>
+        <li><b>3</b> portals — employee · manager · HR</li>
+        <li><b>AI</b> course generator</li>
+        <li>Coming <b>2027</b></li>
+      </ul>
+      <figure class="detail-fig">
+        <img src="assets/b3f287fd5891c99c.jpg" alt="Employee portal home of Universidade Be.aliant, with courses in progress, live classes and a calendar" loading="lazy" />
+        <figcaption><b>Employee portal.</b> Home with onboarding progress, courses in progress, live classes and reminders.</figcaption>
+      </figure>
+      <figure class="detail-fig">
+        <img src="assets/86045655900f4170.jpg" alt="Course page in Universidade Be.aliant, with a video lesson, module list and progress panel" loading="lazy" />
+        <figcaption><b>Course page.</b> Video lesson with modules, progress tracking and an AI tutor that answers from the lesson.</figcaption>
+      </figure>
+      <figure class="detail-fig">
+        <img src="assets/a17e50500c363d76.jpg" alt="AI course generator in the HR portal: upload a policy PDF and it builds the training" loading="lazy" />
+        <figcaption><b>AI course generator (HR portal).</b> Upload a policy PDF and the AI builds the full training — modules, script, video and question bank.</figcaption>
+      </figure>
+      <figure class="detail-fig">
+        <img src="assets/ea9229ba9a039740.jpg" alt="Universidade Be.aliant on mobile: home screen and the 90-day onboarding journey" loading="lazy" />
+        <figcaption><b>Mobile.</b> Home and the 90-day onboarding journey, with XP, levels and study streaks.</figcaption>
+      </figure>
+    </div>
+  </div>
+</dialog>
+
+<dialog class="detail" id="detail-lp" aria-label="Whistleblowing Channel LP — case detail">
+  <div class="detail-box">
+    <div class="detail-head">
+      <span class="ptitle">07 — Whistleblowing Channel LP</span>
+      <span class="pmeta">Landing page · UX / UI · Design</span>
+      <button class="player-close" type="button" data-close aria-label="Close Whistleblowing Channel LP detail">✕</button>
+    </div>
+    <div class="detail-body">
+      <h3><span class="dot">●</span> Whistleblowing Channel LP</h3>
+      <p class="detail-lede">Landing page for the whistleblowing channel, designed end to end — hero, product story and demo request — featuring Caly, the AI agent that analyses every report and flags its risk level.</p>
+      <ul class="detail-facts">
+        <li>Design <b>end to end</b></li>
+        <li><b>UX / UI</b></li>
+        <li>Featuring <b>Caly</b>, the AI agent</li>
+      </ul>
+      <figure class="detail-fig">
+        <img src="assets/545be1c0af9152ab.jpg" alt="Whistleblowing channel landing page hero: Canal de denúncias completo movido por agentes de IA, with Caly analysing reports by risk level" loading="lazy" />
+        <figcaption><b>Hero.</b> “Canal de denúncias completo movido por agentes de IA” — reports arriving via WhatsApp, with Caly analysing each one and recommending next steps.</figcaption>
+      </figure>
+    </div>
+  </div>
+</dialog>
+
+<script>
+(function(){
+  "use strict";
+
+  /* filters */
+  var cases = document.querySelectorAll(".case");
+  document.querySelectorAll(".filter").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      document.querySelectorAll(".filter").forEach(function(b){
+        b.setAttribute("aria-pressed", b === btn ? "true" : "false");
+      });
+      var f = btn.dataset.filter;
+      cases.forEach(function(c){
+        c.hidden = !(f === "all" || c.dataset.cat === f);
+      });
+      var visible = 0;
+      document.querySelectorAll(".tile, .newyear").forEach(function(t){
+        t.hidden = !(f === "all" || t.dataset.cat === f);
+        if(!t.hidden){ visible++; }
+      });
+      document.getElementById("more").hidden = visible === 0;
+    });
+  });
+
+  /* Videos are published with a generic content type, which Safari refuses
+     to play. Fetch each file and hand the player a blob typed video/mp4. */
+  var blobCache = {};
+  function loadVideoBlob(path, onProgress){
+    if(blobCache[path]){ return blobCache[path]; }
+    var promise = fetch(path).then(function(resp){
+      if(!resp.ok){ throw new Error("HTTP " + resp.status); }
+      var total = parseInt(resp.headers.get("content-length") || "0", 10);
+      if(resp.body && resp.body.getReader){
+        var reader = resp.body.getReader();
+        var chunks = [], received = 0;
+        function pump(){
+          return reader.read().then(function(result){
+            if(result.done){
+              return URL.createObjectURL(new Blob(chunks, {type: "video/mp4"}));
+            }
+            chunks.push(result.value);
+            received += result.value.length;
+            if(onProgress && total > 0){
+              onProgress(Math.min(100, Math.round(received / total * 100)));
+            }
+            return pump();
+          });
+        }
+        return pump();
+      }
+      return resp.blob().then(function(blob){
+        return URL.createObjectURL(new Blob([blob], {type: "video/mp4"}));
+      });
+    });
+    blobCache[path] = promise;
+    promise.catch(function(){ delete blobCache[path]; });
+    return promise;
+  }
+
+  /* cover videos: muted loops, loaded as typed blobs, pause offscreen */
+  var coverVideos = document.querySelectorAll(".cover-video");
+  var reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+  function playOne(v){
+    if(reducedMotion.matches || !v.src){ return; }
+    v.muted = true;
+    var p = v.play();
+    if(p && p.catch){ p.catch(function(){}); }
+  }
+  function playCover(){ coverVideos.forEach(playOne); }
+  function pauseCover(){ coverVideos.forEach(function(v){ v.pause(); }); }
+  coverVideos.forEach(function(v){
+    if(reducedMotion.matches){ return; }
+    var started = false;
+    function start(){
+      if(started){ playOne(v); return; }
+      started = true;
+      loadVideoBlob(v.dataset.cover).then(function(url){
+        v.src = url;
+        playOne(v);
+      }).catch(function(){
+        v.src = v.dataset.cover;
+        playOne(v);
+      });
+    }
+    if("IntersectionObserver" in window){
+      new IntersectionObserver(function(entries){
+        entries.forEach(function(e){
+          if(e.isIntersecting){ start(); } else { v.pause(); }
+        });
+      }, {threshold: 0.15, rootMargin: "240px 0px"}).observe(v);
+    } else {
+      start();
+    }
+  });
+
+  /* player */
+  var dialog = document.getElementById("player");
+  var box = document.getElementById("playerBox");
+  var video = document.getElementById("playerVideo");
+  var titleEl = document.getElementById("playerTitle");
+  var metaEl = document.getElementById("playerMeta");
+  var progressBar = document.getElementById("playerProgressBar");
+  var soundBtn = document.getElementById("playerSound");
+  var lastFocus = null;
+  var openToken = 0;
+
+  function tryPlay(){
+    video.muted = false;
+    var p = video.play();
+    if(p && p.catch){
+      p.catch(function(){
+        /* Autoplay with sound was blocked after the download:
+           keep the film moving muted and offer one-tap sound. */
+        video.muted = true;
+        soundBtn.hidden = false;
+        var p2 = video.play();
+        if(p2 && p2.catch){ p2.catch(function(){}); }
+      });
+    }
+  }
+  function openVideo(btn){
+    pauseCover();
+    lastFocus = document.activeElement;
+    var token = ++openToken;
+    titleEl.textContent = btn.dataset.title;
+    metaEl.textContent = "Loading film…";
+    soundBtn.hidden = true;
+    progressBar.style.width = "0";
+    box.classList.add("is-loading");
+    video.pause();
+    video.removeAttribute("src");
+    video.poster = btn.dataset.poster;
+    video.load();
+    if(typeof dialog.showModal === "function"){
+      if(!dialog.open){ dialog.showModal(); }
+    } else {
+      dialog.setAttribute("open","");
+    }
+    loadVideoBlob(btn.dataset.video, function(pct){
+      if(token !== openToken){ return; }
+      progressBar.style.width = pct + "%";
+      metaEl.textContent = "Loading film… " + pct + "%";
+    }).then(function(url){
+      if(token !== openToken){ return; }
+      box.classList.remove("is-loading");
+      metaEl.textContent = btn.dataset.meta;
+      video.src = url;
+      tryPlay();
+    }).catch(function(){
+      if(token !== openToken){ return; }
+      box.classList.remove("is-loading");
+      metaEl.textContent = btn.dataset.meta;
+      video.src = btn.dataset.video;
+      tryPlay();
+    });
+  }
+  function closePlayer(){
+    openToken++;
+    box.classList.remove("is-loading");
+    soundBtn.hidden = true;
+    video.pause();
+    video.removeAttribute("src");
+    video.removeAttribute("poster");
+    video.load();
+    if(dialog.open){ dialog.close(); }
+    playCover();
+    if(lastFocus && lastFocus.focus){ lastFocus.focus(); }
+  }
+  var saveData = navigator.connection && navigator.connection.saveData;
+  document.querySelectorAll("[data-video]").forEach(function(btn){
+    btn.addEventListener("click", function(){ openVideo(btn); });
+    if(!saveData){
+      var hoverTimer = null;
+      btn.addEventListener("pointerenter", function(){
+        hoverTimer = setTimeout(function(){
+          loadVideoBlob(btn.dataset.video).catch(function(){});
+        }, 300);
+      });
+      btn.addEventListener("pointerleave", function(){
+        if(hoverTimer){ clearTimeout(hoverTimer); }
+      });
+      btn.addEventListener("focus", function(){
+        loadVideoBlob(btn.dataset.video).catch(function(){});
+      });
+      btn.addEventListener("touchstart", function(){
+        loadVideoBlob(btn.dataset.video).catch(function(){});
+      }, {passive: true});
+    }
+  });
+  soundBtn.addEventListener("click", function(){
+    video.muted = false;
+    soundBtn.hidden = true;
+    var p = video.play();
+    if(p && p.catch){ p.catch(function(){}); }
+  });
+  video.addEventListener("volumechange", function(){
+    if(!video.muted){ soundBtn.hidden = true; }
+  });
+  document.getElementById("playerClose").addEventListener("click", closePlayer);
+  dialog.addEventListener("click", function(e){ if(e.target === dialog){ closePlayer(); } });
+  dialog.addEventListener("cancel", function(){
+    openToken++;
+    box.classList.remove("is-loading");
+    soundBtn.hidden = true;
+    video.pause(); video.removeAttribute("src"); video.load();
+    playCover();
+  });
+
+  /* case detail dialogs (titles, and the 05/07 covers) */
+  var detailReturn = null;
+  document.querySelectorAll("[data-detail]").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      var dlg = document.getElementById(btn.dataset.detail);
+      if(!dlg){ return; }
+      detailReturn = btn;
+      pauseCover();
+      if(typeof dlg.showModal === "function"){
+        if(!dlg.open){ dlg.showModal(); }
+      } else {
+        dlg.setAttribute("open","");
+      }
+      var boxEl = dlg.querySelector(".detail-box");
+      if(boxEl){ boxEl.scrollTop = 0; }
+    });
+  });
+  document.querySelectorAll("dialog.detail").forEach(function(dlg){
+    function closeDetail(){
+      if(dlg.open){ dlg.close(); } else { dlg.removeAttribute("open"); }
+      playCover();
+      if(detailReturn && detailReturn.focus){ detailReturn.focus(); }
+    }
+    dlg.querySelectorAll("[data-close]").forEach(function(btn){
+      btn.addEventListener("click", closeDetail);
+    });
+    dlg.addEventListener("click", function(e){ if(e.target === dlg){ closeDetail(); } });
+    dlg.addEventListener("cancel", function(){ playCover(); });
+  });
+
+  document.getElementById("year").textContent = new Date().getFullYear();
+})();
+</script>
+</body>
+</html>
